@@ -10,3 +10,8 @@ Langgraph_demo_2.0/.tmp/
 Langgraph_demo_2.0/.pytest-tmp*/
 Langgraph_demo_2.0/test_run_tmp*/
 Langgraph_demo_2.0/agent/storage/
+Langgraph_demo_7.27/.env
+Langgraph_demo_7.27/.tmp/
+Langgraph_demo_7.27/.pytest-tmp*/
+Langgraph_demo_7.27/test_run_tmp*/
+Langgraph_demo_7.27/agent/storage/
