@@ -1,0 +1,66 @@
+{
+  "chapter_id": "2.1",
+  "chapter_group_id": "chapter_02",
+  "title": "坐标系、对刀与程序执行基础",
+  "asset_types": [
+    "lecture",
+    "reference_quiz"
+  ],
+  "lecture": {
+    "manual_lecture": "lecture/manual_lecture.md"
+  },
+  "reference_quiz": {
+    "questions": "reference_quiz/questions.json"
+  },
+  "focus": {
+    "summary": "车床系统与操作面板认知",
+    "required_material_types": [
+      "lecture",
+      "practice",
+      "quiz"
+    ],
+    "focus_items": [
+      {
+        "id": "cnc_lathe.2.1.lecture",
+        "name": "生成车床系统与操作面板认知讲义",
+        "description": "生成车床系统与操作面板认知讲义",
+        "priority": "high",
+        "category": "lecture",
+        "rag_keywords": [
+          "车床系统的主要组成和操作面板功能有哪些？",
+          "操作面板上的常见按键、旋钮和显示区域分别有什么作用？",
+          "初学者认识车床系统和操作面板时应注意哪些安全边界？"
+        ]
+      },
+      {
+        "id": "cnc_lathe.2.1.practice",
+        "name": "生成车床系统与操作面板认知实训",
+        "description": "生成车床系统与操作面板认知实训",
+        "priority": "medium",
+        "category": "practice",
+        "rag_keywords": [
+          "如何组织学习者识别车床操作面板各功能区域？",
+          "操作面板认知实训中应如何记录按键功能和使用限制？",
+          "车床系统认知训练中哪些操作不能在未授权情况下执行？"
+        ]
+      },
+      {
+        "id": "cnc_lathe.2.1.quiz",
+        "name": "生成车床系统与操作面板认知测试题",
+        "description": "生成车床系统与操作面板认知测试题",
+        "priority": "high",
+        "category": "quiz",
+        "rag_keywords": [
+          "车床操作面板认知测试应覆盖哪些功能部件？",
+          "如何考查学习者对按键功能和使用场景的理解？",
+          "操作面板认知中有哪些误操作风险适合设计题目？"
+        ]
+      }
+    ]
+  },
+  "required_material_types": [
+    "lecture",
+    "practice",
+    "quiz"
+  ]
+}

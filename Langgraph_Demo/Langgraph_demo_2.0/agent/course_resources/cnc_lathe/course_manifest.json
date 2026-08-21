@@ -1,0 +1,29 @@
+{
+  "course_id": "cnc_lathe",
+  "title": "数控车床学习路径",
+  "version": "2.0",
+  "default_learning_path": "standard",
+  "description": "面向数控车床基础、CNC 编程仿真与上机操作审查的课程标准资料包。",
+  "learning_levels": [
+    "beginner",
+    "standard",
+    "advanced"
+  ],
+  "learning_path_index": {
+    "beginner": "learning_paths/beginner/path.json",
+    "standard": "learning_paths/standard/path.json",
+    "advanced": "learning_paths/advanced/path.json"
+  },
+  "chapter_index": {
+    "1.1": "chapters/chapter_01/1.1",
+    "2.1": "chapters/chapter_02/2.1",
+    "3.1": "chapters/chapter_03/3.1",
+    "4.1": "chapters/chapter_04/4.1",
+    "5.1": "chapters/chapter_05/5.1"
+  },
+  "workpiece_index": {
+    "lathe_part_001": "chapters/chapter_05/5.1/operation_tasks/task_001/workpiece_standard/workpiece_spec.json"
+  },
+  "course_title": "车床加工培训课程目录",
+  "default_chapter_id": "1.1"
+}

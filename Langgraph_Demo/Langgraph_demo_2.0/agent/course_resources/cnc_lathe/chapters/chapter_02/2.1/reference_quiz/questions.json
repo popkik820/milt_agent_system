@@ -1,0 +1,24 @@
+{
+  "chapter_id": "2.1",
+  "questions": [
+    {
+      "question_id": "q_2_1_001",
+      "type": "single_choice",
+      "stem": "对刀的主要目的是什么？",
+      "options": ["建立刀尖与工件基准之间的关系", "提高主轴最高转速", "替代工程图纸", "自动判断作业分数"],
+      "answer": "建立刀尖与工件基准之间的关系",
+      "knowledge_points": ["对刀", "工件坐标系"],
+      "core_exam_points": ["理解对刀与坐标系的关系"],
+      "difficulty": "normal"
+    },
+    {
+      "question_id": "q_2_1_002",
+      "type": "short_answer",
+      "stem": "为什么程序执行前需要空运行或单段运行检查？",
+      "reference_answer": "空运行和单段运行可以在正式切削前暴露坐标、刀补、进给路径等风险，降低撞刀和工件报废概率。",
+      "knowledge_points": ["程序执行检查", "上机安全"],
+      "core_exam_points": ["能解释运行前检查的风险控制意义"],
+      "difficulty": "normal"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "chapter_id": "3.1",
+  "chapter_group_id": "chapter_03",
+  "title": "代码线上练习与仿真",
+  "status": "reserved",
+  "note": "第 3 章内部结构待 CNC 代码编写、仿真单元和作业判定机制确认后补充。",
+  "focus": {
+    "summary": "简单零件图纸识读",
+    "required_material_types": [
+      "lecture",
+      "practice",
+      "quiz"
+    ],
+    "focus_items": [
+      {
+        "id": "cnc_lathe.3.1.lecture",
+        "name": "生成简单零件图纸识读讲义",
+        "description": "生成简单零件图纸识读讲义",
+        "priority": "high",
+        "category": "lecture",
+        "rag_keywords": [
+          "简单车削零件图纸识读需要关注哪些信息？",
+          "尺寸、公差、表面质量和加工特征在图纸中如何表达？",
+          "初学者识读简单零件图纸时常见错误有哪些？"
+        ]
+      },
+      {
+        "id": "cnc_lathe.3.1.practice",
+        "name": "生成简单零件图纸识读训练任务",
+        "description": "生成简单零件图纸识读训练任务",
+        "priority": "medium",
+        "category": "practice",
+        "rag_keywords": [
+          "如何训练学习者从简单零件图纸中提取加工信息？",
+          "图纸识读训练中应如何记录尺寸、特征和质量要求？",
+          "简单零件图纸识读训练如何与后续加工任务衔接？"
+        ]
+      },
+      {
+        "id": "cnc_lathe.3.1.quiz",
+        "name": "生成简单零件图纸识读测试题",
+        "description": "生成简单零件图纸识读测试题",
+        "priority": "high",
+        "category": "quiz",
+        "rag_keywords": [
+          "简单零件图纸识读测试应覆盖哪些图纸信息？",
+          "如何考查学习者提取尺寸、公差和加工特征的能力？",
+          "图纸识读中有哪些常见误读适合设计题目？"
+        ]
+      }
+    ]
+  },
+  "required_material_types": [
+    "lecture",
+    "practice",
+    "quiz"
+  ]
+}
