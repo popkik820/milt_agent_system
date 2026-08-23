@@ -58,7 +58,7 @@ evidence:
 
 
 def _normalize_check(item: dict[str, Any]) -> dict[str, Any]:
-    label = str(item.get("label") or "unsupported").strip()
+    label = str(item.get("label") or item.get("status") or item.get("verdict") or "unsupported").strip()
     if label not in {"supported", "partial", "unsupported", "conflict"}:
         label = "unsupported"
     evidence_refs = item.get("evidence_refs") if isinstance(item.get("evidence_refs"), list) else []
@@ -66,10 +66,20 @@ def _normalize_check(item: dict[str, Any]) -> dict[str, Any]:
         "claim_id": str(item.get("claim_id") or ""),
         "label": label,
         "confidence": _confidence(item.get("confidence")),
-        "evidence_refs": [ref for ref in evidence_refs if isinstance(ref, dict)],
+        "evidence_refs": _normalize_evidence_refs(evidence_refs),
         "reason": str(item.get("reason") or ""),
         "retrieval_query": str(item.get("retrieval_query") or ""),
     }
+
+
+def _normalize_evidence_refs(value: list[Any]) -> list[dict[str, Any]]:
+    refs: list[dict[str, Any]] = []
+    for ref in value:
+        if isinstance(ref, dict):
+            refs.append(ref)
+        elif isinstance(ref, str) and ref.strip():
+            refs.append({"chunk_id": ref.strip()})
+    return refs
 
 
 def _fallback_unsupported_checks(claims: list[dict[str, Any]]) -> list[dict[str, Any]]:
