@@ -30,6 +30,8 @@ def verification_router(state: OverallState) -> Command[VerificationRoute]:
         route = "verification_query_planner_node"
     elif any(item.get("label") in {"partial", "conflict", "unsupported"} for item in checks) and int(state.get("verification_rewrite_count") or 0) < MAX_REWRITE_COUNT:
         route = "rewrite_node"
+    elif _grounded_partial_qa_can_pass(state, checks):
+        route = "verified_persistence_node"
     else:
         route = "safe_reject_node"
     return Command(
@@ -42,3 +44,22 @@ def verification_router(state: OverallState) -> Command[VerificationRoute]:
         },
         goto=route,
     )
+
+
+def _grounded_partial_qa_can_pass(state: OverallState, checks: list[dict]) -> bool:
+    """Allow QA answers that remain partially supported after the rewrite pass.
+
+    QA answers often summarize several evidence chunks. After rewrite, a
+    conservative checker may still mark some claims as partial even when every
+    remaining claim has a concrete evidence reference. Conflicts and fully
+    unsupported claims still fail closed.
+    """
+    content_type = str(state.get("content_type") or "").strip()
+    if content_type not in {"qa", "qa_answer"}:
+        return False
+
+    labels = {str(item.get("label") or "") for item in checks}
+    if labels - {"supported", "partial"}:
+        return False
+
+    return all(item.get("evidence_refs") for item in checks)

@@ -119,6 +119,9 @@ class VerificationState(TypedDict, total=False):
     verified_materials: dict[str, Any]
     verification_history: list[dict[str, Any]]
     verification_error: dict[str, Any]
+    claim_proposer_raw_outputs: dict[str, str]
+    claim_checker_raw_output: str
+    rewrite_raw_outputs: dict[str, str]
     claim_evidence_map: dict[str, list[str]]
     selected_verification_evidence: list[dict[str, Any]]
     evidence_selector_raw_output: str

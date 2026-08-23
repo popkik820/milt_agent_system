@@ -220,6 +220,12 @@ def parse_llm_input_output(llm_output: str, raw_prompt: str) -> dict[str, Any]:
     task = _clean_task(data.get("task"), raw_prompt)
     rag_questions = _clean_questions(data.get("rag_questions"))
 
+    if _looks_like_meta_input_task(task, rag_questions) or _looks_unrelated_to_prompt(
+        raw_prompt, task, rag_questions
+    ):
+        task = _fallback_task(raw_prompt)
+        rag_questions = _fallback_questions(raw_prompt, task)
+
     if not rag_questions:
         rag_questions = _fallback_questions(raw_prompt, task)
 
@@ -331,6 +337,73 @@ def _fallback_questions(raw_prompt: str, task: str) -> list[str]:
         f"{topic}有哪些关键步骤或要点?",
         f"{topic}有哪些常见错误和注意事项?",
     ]
+
+
+def _looks_like_meta_input_task(task: str, rag_questions: list[str]) -> bool:
+    text = f"{task} {' '.join(rag_questions)}"
+    meta_keywords = (
+        "用户原始提示词",
+        "输入理解节点",
+        "提炼任务",
+        "检索问题",
+        "rag检索",
+        "RAG检索",
+    )
+    return any(keyword in text for keyword in meta_keywords)
+
+
+def _looks_unrelated_to_prompt(raw_prompt: str, task: str, rag_questions: list[str]) -> bool:
+    prompt_tokens = set(_semantic_tokens(raw_prompt))
+    if not prompt_tokens:
+        return False
+    output_tokens = set(_semantic_tokens(f"{task} {' '.join(rag_questions)}"))
+    if not output_tokens:
+        return True
+    return len(prompt_tokens & output_tokens) < 2
+
+
+def _semantic_tokens(text: str) -> list[str]:
+    stopwords = {
+        "什么",
+        "是什么",
+        "哪些",
+        "如何",
+        "怎么",
+        "为什么",
+        "以及",
+        "常见",
+        "定义",
+        "原因",
+        "表现",
+        "基本",
+        "要求",
+        "关键",
+        "核心",
+        "步骤",
+        "要点",
+    }
+    words = re.findall(r"[A-Za-z0-9_]{2,}", text)
+    chinese_phrases = _chinese_phrases(text)
+    tokens = words + chinese_phrases
+    for phrase in chinese_phrases:
+        if len(phrase) > 2:
+            tokens.extend(phrase[index : index + 2] for index in range(len(phrase) - 1))
+    return [token.lower() for token in tokens if token.strip() and token not in stopwords]
+
+
+def _chinese_phrases(text: str) -> list[str]:
+    phrases: list[str] = []
+    current: list[str] = []
+    for char in text:
+        if "\u4e00" <= char <= "\u9fff":
+            current.append(char)
+            continue
+        if len(current) >= 2:
+            phrases.append("".join(current))
+        current = []
+    if len(current) >= 2:
+        phrases.append("".join(current))
+    return phrases
 
 
 def _normalized_text(value: Any) -> str:

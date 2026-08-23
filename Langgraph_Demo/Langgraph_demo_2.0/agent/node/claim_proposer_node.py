@@ -23,7 +23,9 @@ def claim_proposer_node(state: OverallState) -> OverallState:
         data = json_loads_object(raw)
         for item in data.get("claims") if isinstance(data.get("claims"), list) else []:
             if isinstance(item, dict):
-                claims.append(_normalize_claim(item, material_type, len(claims) + 1))
+                claim = _normalize_claim(item, material_type, len(claims) + 1)
+                if claim["claim_text"]:
+                    claims.append(claim)
     return {
         "verification_claims": claims,
         "verification_summary": {"claim_count": len(claims)},
@@ -63,7 +65,14 @@ def _normalize_claim(item: dict[str, Any], material_type: str, index: int) -> di
     risk = str(item.get("risk_level") or "medium").strip().lower()
     if risk not in {"low", "medium", "high"}:
         risk = "medium"
-    text = str(item.get("claim_text") or "").strip()
+    text = str(
+        item.get("claim_text")
+        or item.get("text")
+        or item.get("statement")
+        or item.get("claim")
+        or item.get("content")
+        or ""
+    ).strip()
     if _looks_high_risk(text, claim_type):
         risk = "high"
     return {
